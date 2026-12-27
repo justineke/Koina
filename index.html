@@ -1,0 +1,606 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Koina</title>
+<style>
+body{margin:0;font-family:Arial}.h{display:none}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:11px;box-sizing:border-box}
+button{border:0;border-radius:11px;padding:11px;font-weight:bold;cursor:pointer}
+.y{background:#ffcc00;width:100%}.g{background:#00a651;color:#fff;width:100%}.gr{background:#e4e6eb}
+#auth{background:#111;color:#fff;min-height:100vh;text-align:center;padding:38px 20px;box-sizing:border-box}
+#auth input{background:#333;color:#fff}
+.logo{width:92px;height:92px;margin:auto;background:#e6a800;border-radius:22px;transform:rotate(-4deg);color:#fff;font-size:56px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:7px 7px 0 #8a5f00}
+.brand{color:#e6a800;font-size:48px;font-weight:900}
+.top{display:flex;align-items:center;padding:8px;position:sticky;top:0;z-index:6;background:#fff}.brand2{color:#e6a800;font-size:33px;font-weight:900;flex:1}
+.tabs{display:flex;border-bottom:1px solid #ddd;position:sticky;top:55px;z-index:6;background:#fff}.tabs button{flex:1;background:#fff;font-size:21px;padding:9px 0;border-radius:0}
+.box{border-top:8px solid #dfe2e6;padding:11px}.post{border-top:8px solid #dfe2e6;padding:10px}
+.v{display:inline-flex;width:19px;height:19px;background:#e6a800;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;clip-path:polygon(50% 0,60% 10%,73% 3%,77% 16%,91% 15%,89% 29%,100% 38%,92% 48%,100% 60%,89% 66%,91% 80%,78% 79%,72% 92%,60% 86%,50% 100%,40% 89%,28% 96%,24% 83%,10% 85%,12% 71%,0 62%,8% 51%,0 39%,11% 33%,9% 19%,22% 20%,28% 7%,40% 13%)}
+.av{width:43px;height:43px;border-radius:50%;background:#ffcc00;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-right:7px;flex:none}
+.story{display:inline-block;width:105px;height:135px;background:linear-gradient(#ffcc00,#ff9900);border:3px solid #ffcc00;border-radius:13px;margin:3px;padding:6px;color:#fff;font-weight:bold;box-sizing:border-box;vertical-align:top;white-space:normal;background-size:cover}
+.actions{display:flex;gap:6px}.actions button{flex:1;background:#eef0f3;border-radius:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:7px;background:#eef0f3}
+.grid div{background:#fff;border-radius:11px;padding:14px}
+.row{background:#fff;border-radius:11px;padding:12px;margin:7px;display:flex;gap:7px}.row div{flex:1}
+#menu{background:#eef0f3}
+#sheet{position:fixed;inset:0;background:#0008;z-index:8}
+.sheetBox{position:absolute;left:0;right:0;bottom:0;top:12%;background:#fff;border-radius:20px 20px 0 0;padding:12px;overflow:auto}
+.cBubble{background:#f0f2f5;border-radius:16px;padding:8px 11px}
+.offer{border:1px solid #ddd;border-radius:10px;padding:12px;margin:9px 0}
+.offer button{float:right;background:#ffcc00}
+.plus{position:absolute;width:28px;height:28px;border-radius:50%;background:#ffcc00;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #fff;z-index:5}
+.card{background:#f7f7f7;border-radius:12px;padding:14px;margin:9px 0}
+.reel{background:linear-gradient(#111,#8a5f00);color:#fff;border-radius:16px;padding:22px;margin:10px 0;min-height:220px}
+img.pic2{width:100%;border-radius:12px}
+</style></head><body>
+<div id="auth"><div class="logo">K</div><div class="brand">koina</div>
+<p>Connect with friends and the world around you on Koina.</p>
+<div id="loginBox">
+<input id="lid" placeholder="Mobile number or email">
+<input id="pass" type="password" placeholder="Password">
+<button class="y" onclick="login()">Log in</button>
+<p onclick="forgot()" style="cursor:pointer">Forgot password?</p><p>────</p>
+<button class="g" onclick="authPage('signupBox')">Create new account</button></div>
+<div id="signupBox" class="h">
+<h2>Create account</h2>
+<input id="sname" placeholder="Full name">
+<input id="sid" placeholder="Mobile number or email">
+<input id="spass" type="password" placeholder="Password">
+<input id="spass2" type="password" placeholder="Confirm password">
+<button class="g" onclick="signup()">Sign up</button>
+<p>────</p>
+<button class="y" onclick="authPage('loginBox')">Already have an account?</button></div>
+<div id="verifyBox" class="h">
+<h2>Verify your account</h2><p id="verifyText"></p>
+<input id="vcode" placeholder="Enter verification code">
+<button class="y" onclick="verifyAccount()">Verify and continue</button>
+<p onclick="sendCode()" style="cursor:pointer">Resend code</p></div>
+<p style="color:#999">Koina © 2026 • Justine KE</p></div>
+
+<div id="app" class="h">
+<div style="display:flex;justify-content:space-between;padding:8px;align-items:center">
+<span id="dataMode" onclick="toggleData()" style="cursor:pointer">Data mode: OFF</span>
+<button class="gr" onclick="item('Safaricom')">📶 Buy data</button></div>
+<div class="top"><div class="brand2">koina</div>
+<button class="gr" onclick="page('feed');document.getElementById('txt').focus()">＋</button>
+<button class="gr" onclick="page('menu')">☰</button></div>
+<div class="tabs">
+<button onclick="page('feed')">🏠</button><button onclick="item('Friends')">👥</button>
+<button onclick="messagesPage()">💬</button><button onclick="item('Reels')">🎬</button>
+<button onclick="item('Notifications')">🔔</button><button onclick="dashboardPage()">📊</button></div>
+
+<div id="feed">
+<div style="padding:6px"><input placeholder="🔍 Search Koina" oninput="searchPosts(this.value)"></div>
+<div id="stories" style="white-space:nowrap;overflow:auto;padding:6px"></div>
+<div class="box"><b id="meName"></b> <span id="meBadge"></span>
+<textarea id="txt" placeholder="What's on your mind?"></textarea>
+<input type="file" id="postFile" accept="image/*,video/*">
+<button class="y" onclick="addPost()">Post</button></div>
+<div id="posts"></div></div>
+<div id="menu" class="h"></div>
+<div id="itemPage" class="h"><button class="gr" onclick="page('menu')">‹ Menu</button>
+<div class="box"><h2 id="itemTitle"></h2><div id="itemBody"></div></div></div>
+<div id="prof" class="h"></div></div>
+
+<div id="sheet" class="h"><div class="sheetBox">
+<h3>Most relevant ⌄</h3><div id="commentList"></div>
+<div style="display:flex;gap:5px;align-items:center"><span>🖼️</span><input id="cinput" placeholder="Comment">
+<b>GIF @ 😊</b><button class="y" style="width:auto" onclick="sendComment()">➤</button></div>
+<button class="gr" style="width:100%" onclick="closeComments()">Close</button></div></div>
+
+<script>
+var me='',curPost=0,chatName='',isOwner=false,pendingUser=null,verifyCode='',dataOn=false;
+var verified={'Justine KE':1,'DJ MADSIZE KE':1};
+var myBio=localStorage.getItem('bio')||'Founder & CEO';
+var myWork=localStorage.getItem('work')||'Founder & CEO';
+var myLoc=localStorage.getItem('loc')||'Maseno';
+var myPhone=localStorage.getItem('phone')||'0748 239 536';
+var myPic=localStorage.getItem('pic')||'',myCover=localStorage.getItem('cover')||'';
+var saved=JSON.parse(localStorage.getItem('koinaSaved')||'[]');
+var stories=[['DJ MADSIZE KE',''],['Justine KE','']];
+var posts=[
+{name:'Justine KE',text:'💛 Welcome to Koina. Founder & CEO. 50M followers!',likes:5000000,time:'3h',img:'',comments:[['Susan Okite','Welcome to Kisumu','30m',0],['Karesta Jones','CEO of Koina 🔥','2h',12400]]},
+{name:'DJ MADSIZE KE',text:'🎧 OFFICIAL PAGE. Booking: 0748 239 536',likes:1028000,time:'6h',img:'',comments:[['Maseno Finest','Verified 💛','3h',8300]]},
+{name:'Karesta Jones',text:'I am on Koina now 💛',likes:1200,time:'1h',img:'',comments:[['Justine KE','Welcome to Koina 💛','30m',500]]}];
+var people=[['Amina Yusuf','Kenya 🇰🇪'],['John Smith','USA 🇺🇸'],['Maria Garcia','Spain 🇪🇸'],['Chen Wei','China 🇨🇳'],['Stela Nambo','Kenya 🇰🇪'],['Dan Sonik','Kenya 🇰🇪'],['Erick Otieno','Kenya 🇰🇪'],['Karesta Jones','Kenya 🇰🇪'],['Maseno Finest','Kenya 🇰🇪']];
+function $(i){return document.getElementById(i)}
+function badge(n){return verified[n]?'<span class="v">✓</span>':''}
+function nameLink(n){return '<b onclick="profile(\''+n+'\')">'+n+'</b> '+badge(n)}
+function authPage(id){['loginBox','signupBox','verifyBox'].forEach(function(x){$(x).classList.add('h')});$(id).classList.remove('h')}
+function forgot(){var id=$('lid').value.trim();alert(id?'Reset code imetumwa kwa '+id+' (demo)':'Andika email au namba yako kwanza')}
+function toggleData(){dataOn=!dataOn;
+localStorage.setItem('dataMode',dataOn?'1':'0');
+$('dataMode').textContent='Data mode: '+(dataOn?'ON 📶':'OFF');
+render();renderStories();
+alert(dataOn?'Data mode ON: photos will not load until you tap them':'Data mode OFF: photos will load normally')}
+async function login(){var id=$('lid').value.trim(),p=$('pass').value;if(id=='0748239536'&&p=='Madsize@2026'){me='Justine KE';isOwner=true;enter();return}try{await window.fbLogin(id,p)}catch(e){return alert(e.message)}me=id;isOwner=false;enter()}
+async function signup(){
+var name=$('sname').value.trim(),id=$('sid').value.trim(),p=$('spass').value,p2=$('spass2').value;
+if(!name||!id||!p)return alert('Please fill in all fields');
+var isEmail=id.indexOf('@')>0&&id.indexOf('.')>id.indexOf('@');
+var isPhone=/^\+?[0-9]{9,15}$/.test(id.replace(/[\s-]/g,''));
+if(!isEmail&&!isPhone)return alert('Enter a valid mobile number or email');
+if(p.length<6)return alert('Password must be at least 6 characters');
+if(p!=p2)return alert('Passwords do not match');
+if(!isEmail)return alert('Tumia email halisi ili uverify account');pendingUser={name:name,id:id,pass:p,isEmail:isEmail};try{await window.fbSignup(name,id,p)}catch(e){return alert(e.message)}var users=JSON.parse(localStorage.getItem('koinaUsers')||'[]');users.push(pendingUser);localStorage.setItem('koinaUsers',JSON.stringify(users));alert('Tumekutumia link ya kuverify kwa email yako. Ibonyeze, kisha login.');location.reload()}
+function sendCode(){verifyCode=''+Math.floor(100000+Math.random()*900000);
+$('verifyText').innerHTML='We sent a 6-digit code to <b>'+pendingUser.id+'</b>.<br>Demo code: <b>'+verifyCode+'</b>'}
+async function verifyAccount(){
+if($('vcode').value.trim()!=verifyCode)return alert('Incorrect verification code');
+var users=JSON.parse(localStorage.getItem('koinaUsers')||'[]');users.push(pendingUser);
+localStorage.setItem('koinaUsers',JSON.stringify(users));
+me=pendingUser.name;isOwner=false;pendingUser=null;alert('Account verified');enter()}
+function enter(){$('auth').classList.add('h');$('app').classList.remove('h');
+$('dataMode').textContent='Data mode: '+(dataOn?'ON 📶':'OFF');$('meName').textContent=me;$('meBadge').innerHTML=badge(me);renderStories();render();renderMenu()}
+function page(id){['feed','menu','itemPage','prof'].forEach(function(x){$(x).classList.add('h')});
+$(id).classList.remove('h');window.scrollTo(0,0)}
+function show(t,h){page('itemPage');
+var title=t.replace(/^‹\s*/,'');
+$('itemTitle').innerHTML='<span onclick="page(\'menu\')" style="cursor:pointer;padding-right:8px">‹</span>'+title;
+$('itemBody').innerHTML=h}
+function renderStories(){
+var h='<label class="story">➕<br>Create story<input type="file" accept="image/*" class="h" onchange="addStory(this)"></label>';
+h+=stories.map(function(s){return '<div class="story" onclick="profile(\''+s[0]+'\')" '+(s[1]?'style="background-image:url('+s[1]+')"':'')+'>'+s[0]+'</div>'}).join('');
+$('stories').innerHTML=h}
+function addStory(input){var f=input.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){stories.unshift([me,r.result]);renderStories();alert('Story imewekwa ✔️')};r.readAsDataURL(f)}
+function renderMenu(){
+var items=['📊 Dashboard','💬 Messages','👥 Groups','🏪 Marketplace','👫 Friends','🎬 Reels','✨ Koina AI','🏳️ Pages','🔖 Saved','🕰️ Memories','🎁 Birthdays','📅 Events','📢 Ad Centre','📡 Mobile centre','📰 Feeds','📸 Koina Lite'];
+var h='<h1 style="margin:8px"><span onclick="page(\'feed\')">‹</span> Menu</h1>';
+h+='<div class="row" onclick="profile(me)"><span class="av">'+avIn(me)+'</span><div><b>'+me+'</b> '+badge(me)+'<br><small>View your profile</small></div>👑⌄</div>';
+h+='<div class="row" onclick="invite()"><div>❤️ Invite friends</div></div><div class="grid">';
+h+=items.map(function(x){var t=x.split(' ').slice(1).join(' ');
+return '<div onclick="item(\''+t+'\')"><b style="font-size:22px;display:block">'+x.split(' ')[0]+'</b>'+t+'</div>'}).join('');
+h+='</div><div class="row" onclick="followersPage()">👥<div>Followers / Following</div></div>';
+if(!verified[me])h+='<div class="row" onclick="togglePro()">📈<div>Professional mode: <b>'+(social.pro?'ON':'OFF')+'</b><br><small>'+(social.pro?social.friends.length+' followers':social.friends.length+' friends')+'</small></div></div>';
+h+='<div class="row" onclick="createMyPage()">🏳️<div>'+(social.page?social.page+' • '+social.pageFollowers+' followers':'Create Page')+'</div></div>';h+='<div class="row" onclick="settingsPage()">⚙️<div>Settings & privacy</div>⌄</div>';
+h+='<div class="row" onclick="logout()">🚪<div>Log Out</div></div>';
+$('menu').innerHTML=h}
+function invite(){var t='Jiunge nami Koina 💛 '+location.href;
+if(navigator.share)navigator.share({text:t});else alert(t)}
+function logout(){me='';isOwner=false;$('app').classList.add('h');$('auth').classList.remove('h');authPage('loginBox')}
+function personRow(n,s){
+return '<div style="display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #eee">'+
+'<span class="av" onclick="profile(\''+n+'\')">'+avIn(n)+'</span>'+
+'<div style="flex:1" onclick="profile(\''+n+'\')"><b>'+n+'</b> '+badge(n)+'<br><small>'+s+'</small></div>'+
+(verified[n]?'<button class="gr" onclick="followPage(\''+n+'\',this)">'+(social.following.indexOf(n)>=0?'Following ✔️':'Follow')+'</button>':
+'<button class="gr" onclick="addFriend(\''+n+'\',this)">'+(social.friends.indexOf(n)>=0?'✔️ Friends':social.sent.indexOf(n)>=0?'Request sent ✔️':'Add Friend')+'</button>'+
+(proUsers[n]?'<button class="gr" onclick="followPage(\''+n+'\',this)">'+(social.following.indexOf(n)>=0?'Following ✔️':'Follow')+'</button>':''))+
+'<button class="y" style="width:auto" onclick="chatPage(\''+n+'\')">💬</button></div>'}
+function renderFollowers(q){q=(q||'').toLowerCase();
+$('followList').innerHTML=people.filter(function(p){return (p[0]+p[1]).toLowerCase().indexOf(q)>=0})
+.map(function(p){return personRow(p[0],p[1])}).join('')||'<p>No results</p>'}
+function followersPage(tab){
+tab=tab||'followers';
+var list=tab=='following'?social.following:social.friends;
+show('‹ '+(tab=='following'?'Following':'Followers'),
+'<div style="display:flex;gap:6px"><button class="'+(tab=='followers'?'y':'gr')+'" style="flex:1" onclick="followersPage(\'followers\')">Followers ('+social.friends.length+')</button>'+
+'<button class="'+(tab=='following'?'y':'gr')+'" style="flex:1" onclick="followersPage(\'following\')">Following ('+social.following.length+')</button></div>'+
+'<input placeholder="Search '+tab+'" oninput="filterRows(this)">'+
+'<div id="rows">'+(list.length?list.map(function(n){
+return personRow(n,verified[n]?'Page':'Kenya 🇰🇪')}).join(''):
+'<p style="text-align:center">'+(tab=='following'?'Following 0<br><small>Pages you follow will appear here</small>':'Followers 0')+'</p>')+'</div>')}
+function filterRows(inp){
+var q=inp.value.toLowerCase();
+document.querySelectorAll('#rows .prow').forEach(function(r){
+r.style.display=r.textContent.toLowerCase().indexOf(q)>=0?'':'none'})}
+function followingPage(){
+show('‹ Following','<p><button class="gr" onclick="followersPage()">Followers</button> '+
+'<button class="y" style="width:auto">Following</button></p>'+
+'<input placeholder="Search following" oninput="renderFollowers(this.value)"><div id="followList"></div>');renderFollowers('')}
+function offer(p,btn,d){return '<div class="offer"><button onclick="buyData(\''+p+'\',\''+d+'\')">'+btn+'</button><h2>'+p+'</h2><b>'+d+'</b></div>'}
+function buyData(p,d){closePostMenu();
+var bal=localStorage.getItem('dataBal')||'0';
+var box=document.createElement('div');box.id='postMenuBox';
+box.style.cssText='position:fixed;inset:0;background:#0008;z-index:9';
+box.onclick=function(e){if(e.target==box)closePostMenu()};
+box.innerHTML='<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:16px">'+
+'<h2>Buy data</h2><p><b>'+d+'</b> for <b>'+p+'</b></p>'+
+'<p>Current balance: <b>'+bal+' GB</b></p>'+
+'<label><b>Phone number</b></label><input id="buyPhone" value="0748239536">'+
+'<p style="color:#666">You will receive an M-PESA prompt on this number. Never enter your PIN inside Koina.</p>'+
+'<button class="g" onclick="confirmBuy(\''+p+'\',\''+d+'\')">Confirm and pay '+p+'</button>'+
+'<br><br><button class="gr" style="width:100%" onclick="closePostMenu()">Cancel</button></div>';
+document.body.appendChild(box)}
+function confirmBuy(p,d){
+var phone=$('buyPhone').value.trim();
+if(!/^\+?[0-9]{9,15}$/.test(phone.replace(/[\s-]/g,'')))return alert('Enter a valid phone number');
+var amount=p.replace('KSh','');
+$('postMenuBox').innerHTML='<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:16px">'+
+'<h2>Pay with M-PESA</h2>'+
+'<p>1. Go to M-PESA → Lipa na M-PESA → Paybill</p>'+
+'<p>2. Business number: <b style="font-size:20px">714888</b></p>'+
+'<p>3. Account number: <b style="font-size:20px">506772</b></p>'+
+'<p>4. Amount: <b style="font-size:20px">KSh '+amount+'</b></p>'+
+'<p>5. Enter your M-PESA PIN and confirm</p>'+
+'<label><b>Enter the M-PESA code you received</b></label>'+
+'<input id="mpesaCode" placeholder="e.g. QK12ABC345" style="text-transform:uppercase">'+
+'<button class="g" onclick="submitCode(\''+p+'\',\''+d+'\',\''+phone+'\')">I have paid</button>'+
+'<br><br><button class="gr" style="width:100%" onclick="closePostMenu()">Cancel</button></div>'}
+function submitCode(p,d,phone){
+var code=$('mpesaCode').value.trim().toUpperCase();
+if(!/^[A-Z0-9]{10}$/.test(code))return alert('Enter a valid 10-character M-PESA code');
+var orders=JSON.parse(localStorage.getItem('koinaOrders')||'[]');
+if(orders.some(function(o){return o.code==code}))return alert('This M-PESA code has already been used');
+orders.unshift({amount:p,bundle:d,phone:phone,code:code,status:'Pending',time:new Date().toLocaleString()});
+localStorage.setItem('koinaOrders',JSON.stringify(orders));
+closePostMenu();
+alert('Payment received for verification ⏳\nCode: '+code+'\n'+d+' will be added to '+phone+' after we confirm your payment.')}
+function doneBtn(b,t){b.textContent=t}
+function item(t){
+if(t=='Feeds')return page('feed');
+if(t=='Dashboard')return dashboardPage();
+if(t=='Messages')return messagesPage();
+if(t=='Groups')return groupsPage();
+if(t=='Koina AI')return chatPage('Koina AI');
+if(t=='Reels')return show('‹ Reels',
+[['DJ MADSIZE KE','🎧 Live mix Maseno','5M'],['Justine KE','👑 Koina to the world','20M'],['Karesta Jones','💛 Day in my life','1.2M']]
+.map(function(r){return '<div class="reel"><h2>'+r[1]+'</h2><p>'+nameLink(r[0])+'</p><p>▶️ '+r[2]+' views</p>'+
+'<button class="gr" onclick="doneBtn(this,\'❤️ Liked\')">👍 Like</button> '+
+'<button class="gr" onclick="chatPage(\''+r[0]+'\')">💬 Message</button> '+
+'<button class="gr" onclick="invite()">↗️ Share</button></div>'}).join(''));
+if(t=='Marketplace')return show('‹ Marketplace',
+'<input placeholder="🔍 Search Marketplace" oninput="filterCards(this.value)">'+
+[['🎧 DJ Equipment','KSh 45,000','Maseno'],['📱 Phone','KSh 18,000','Kisumu'],['👟 Sneakers','KSh 3,500','Nairobi'],['🚗 Car','KSh 850,000','Kisumu']]
+.map(function(p){return '<div class="card searchable"><h3>'+p[0]+'</h3><b>'+p[1]+'</b><br>📍 '+p[2]+'<br><br>'+
+'<button class="gr" onclick="chatPage(\'DJ MADSIZE KE\')">💬 Chat seller</button> '+
+'<button class="gr" onclick="doneBtn(this,\'Saved ✔️\')">🔖 Save</button></div>'}).join('')+
+'<h3>Sell something</h3><input id="sellName" placeholder="Item name"><input id="sellPrice" placeholder="Price e.g. KSh 2,000">'+
+'<button class="y" onclick="sellItem()">➕ Post item</button><div id="sellList"></div>');
+if(t=='Saved')return show('‹ Saved',saved.length?saved.map(function(s){return '<div class="card">'+s+'</div>'}).join(''):'<p>Hakuna ulichosave bado. Bonyeza 🔖 kwa post.</p>');
+if(t=='Memories')return show('‹ Memories','<div class="card"><b>On this day</b><p>💛 Welcome to Koina. Founder & CEO.</p><button class="y" onclick="shareMemory()">Share memory</button></div>');
+if(t=='Birthdays')return show('‹ Birthdays',people.slice(0,3).map(function(p){
+return '<div class="card">🎂 <b>'+p[0]+'</b> birthday is today<br><br><button class="gr" onclick="doneBtn(this,\'Wish sent ✔️\')">🎁 Send wish</button> <button class="gr" onclick="chatPage(\''+p[0]+'\')">💬 Message</button></div>'}).join(''));
+if(t=='Events')return show('‹ Events',
+[['🎧 DJ MADSIZE Live','Maseno • Saturday 8PM'],['💛 Koina Launch Party','Kisumu • Coming soon'],['⚽ Maseno Derby','Maseno Stadium • Sunday']]
+.map(function(e){return '<div class="card"><h3>'+e[0]+'</h3><p>'+e[1]+'</p><button class="gr" onclick="doneBtn(this,\'Going ✔️\')">✅ Going</button> <button class="gr" onclick="doneBtn(this,\'Interested ⭐\')">⭐ Interested</button></div>'}).join(''));
+if(t=='Ad Centre')return show('‹ Ad Centre','<p>Tangaza biashara yako Koina 📢</p><input id="adTitle" placeholder="Ad title"><textarea id="adText" placeholder="Ad message"></textarea><input id="adBudget" placeholder="Budget e.g. KSh 500"><button class="y" onclick="createAd()">Create ad</button><div id="adList"></div>');
+if(t=='Mobile centre')return show('‹ Mobile centre','<div class="card">📱 Number yako imeunganishwa Koina</div><button class="y" onclick="item(\'Safaricom\')">📶 Buy data</button><br><br><button class="gr" style="width:100%" onclick="alert(\'SMS notifications ON ✔️\')">🔔 SMS notifications</button>');
+if(t=='Koina Lite')return show('‹ Koina Lite','<p>Version nyepesi ya Koina kwa data kidogo 📸</p><button class="y" onclick="toggleData()">Washa Data mode</button>');
+if(t=='Pages')return show('‹ Pages',personRow('Justine KE','50M followers • Founder & CEO')+personRow('DJ MADSIZE KE','10M followers • Official Page')+
+'<h3>Create Page</h3><input id="pageName" placeholder="Page name"><button class="y" onclick="createPage()">➕ Create Page</button><div id="pageList"></div>');
+if(t=='Friends')return show('‹ Friends','<h3>Friend requests</h3>'+
+(social.received.length?social.received.map(function(n){
+return '<div class="card"><b>'+n+'</b><br><br><button class="gr" onclick="acceptFriend(\''+n+'\',this)">Confirm</button> '+
+'<button class="gr" onclick="this.parentNode.remove()">Delete</button></div>'}).join(''):'<p>No friend requests</p>')+
+'<h3>Your friends ('+social.friends.length+')</h3>'+
+(social.friends.length?social.friends.map(function(n){return personRow(n,'Friend')}).join(''):'<p>You have 0 friends. Add people below.</p>')+
+'<h3>People you may know</h3>'+people.map(function(p){return personRow(p[0],p[1])}).join(''));
+if(t=='Notifications')return show('‹ Notifications',
+['💛 Justine KE reached <b>50M followers</b>','👍 DJ MADSIZE KE liked your post','💬 Karesta Jones commented: CEO of Koina 🔥','🔴 DJ MADSIZE KE is live']
+.map(function(n){return '<div class="card" onclick="this.style.opacity=.5">'+n+'<br><small>Bonyeza ku-mark as read</small></div>'}).join('')+
+'<button class="y" onclick="alert(\'Zote zimesomwa ✔️\')">Mark all as read</button>');
+if(t=='Safaricom')return show('Safaricom','<h1>Safaricom</h1><p>Account +2547*****536</p><p>⭐ <b>Off-Peak Offer 11pm-7pm</b></p>'+
+offer('KSh20','Buy','1 GB • 1 hour')+offer('KSh22','Get','250 MB • 24 hours')+offer('KSh50','Buy','1.5 GB • 3 hours'));
+show(t,'<p>'+t+'</p>')}
+function filterCards(q){document.querySelectorAll('.searchable').forEach(function(c){
+c.style.display=c.textContent.toLowerCase().indexOf(q.toLowerCase())>=0?'':'none'})}
+function sellItem(){if(!$('sellName').value)return alert('Andika jina la item');
+$('sellList').innerHTML+='<div class="card"><h3>'+$('sellName').value+'</h3><b>'+$('sellPrice').value+'</b><br>📍 Maseno</div>';alert('Item imepostwa ✔️')}
+function createAd(){if(!$('adTitle').value)return alert('Andika ad title');
+$('adList').innerHTML+='<div class="card">📢 <b>'+$('adTitle').value+'</b><p>'+$('adText').value+'</p><small>Budget: '+$('adBudget').value+'</small></div>';alert('Ad imeundwa ✔️')}
+function createPage(){if(!$('pageName').value)return alert('Andika page name');
+$('pageList').innerHTML+=personRow($('pageName').value,'New Page');alert('Page imeundwa ✔️')}
+function shareMemory(){posts.unshift({name:me,text:'🕰️ Memory: Welcome to Koina 💛',likes:0,time:'Just now',img:'',comments:[]});page('feed');render();alert('Memory imeshare-iwa ✔️')}
+function bar(l,p){return '<p>'+l+' <span style="float:right">'+p+'%</span></p><div style="background:#8a5f00;height:8px"><div style="background:#ffcc00;height:8px;width:'+p+'%"></div></div>'}
+function dashboardPage(){
+if(!isOwner)return show('Creator Dashboard','<p>🔒 This dashboard is for the Founder only.</p>');
+var mine=posts.filter(function(p){return p.name==me});
+var photo=mine.filter(function(p){return p.img});
+var text=mine.filter(function(p){return !p.img});
+function sum(a,f){return a.reduce(function(s,p){return s+f(p)},0)}
+var photoLikes=sum(photo,function(p){return p.likes});
+var textLikes=sum(text,function(p){return p.likes});
+var totalLikes=photoLikes+textLikes;
+var totalComments=sum(mine,function(p){return p.comments.length});
+var photoPct=totalLikes?Math.round(photoLikes/totalLikes*1000)/10:0;
+var textPct=totalLikes?Math.round(textLikes/totalLikes*1000)/10:0;
+var top=mine.slice().sort(function(a,b){return b.likes-a.likes})[0];
+var h='<p><button class="y" style="width:auto">Insights</button> <button class="gr" onclick="item(\'Ad Centre\')">Monetisation</button></p>';
+h+='<h3>Post performance</h3>';
+h+=bar('Photo posts ('+photo.length+')',photoPct);
+h+=bar('Text posts ('+text.length+')',textPct);
+h+='<div class="card">👍 <b>'+totalLikes.toLocaleString()+'</b> total likes<br>'+
+'💬 <b>'+totalComments.toLocaleString()+'</b> total comments<br>'+
+'📝 <b>'+mine.length+'</b> posts by '+me+'</div>';
+if(top)h+='<div class="card">🏆 <b>Top post</b><p>'+top.text+'</p>👍 '+top.likes.toLocaleString()+' • 💬 '+top.comments.length+' comments</div>';
+h+='<h2>50M Total followers <span style="float:right;font-size:16px" onclick="followersPage()">See all</span></h2>';
+h+='<p>🟡 37.2% Women &nbsp; ⚫ 62.8% Men</p>'+bar('18-24',35.8)+bar('25-34',33.6);
+show('‹ Creator Dashboard',h)}
+function groupsPage(){
+var g=[["❤️ God's Love ❤️",'25+'],['DJ MADSIZE FANS ✓','1'],['Manchester City','25+'],['Maseno Finest','10+']];
+show('‹ Groups',g.map(function(x){return '<div class="card"><span class="av">'+x[0][2]+'</span><b>'+x[0]+'</b><br><small>'+x[1]+' new posts</small><br><br>'+
+'<button class="gr" onclick="doneBtn(this,\'Joined ✔️\')">Join</button></div>'}).join('')+
+'<h3>Create group</h3><input id="groupName" placeholder="Group name"><button class="y" onclick="createGroup()">➕ Create group</button><div id="groupList"></div>')}
+function createGroup(){if(!$('groupName').value)return alert('Andika group name');
+$('groupList').innerHTML+='<div class="card"><b>'+$('groupName').value+'</b><br><small>1 member • Admin: '+me+'</small></div>';alert('Group imeundwa ✔️')}
+function settingsPage(){
+var rows=[['∞ Koina Account','Jina: '+me],['🔒 Privacy Checkup','Posts zako ni Public'],['🔔 Notifications','Notifications ziko ON'],['🌐 Language and region','English • Kenya'],['🚫 Blocking','Hujablock mtu yeyote'],['💛 About','Koina © 2026 • Justine KE']];
+show('‹ Settings & privacy',rows.map(function(r){
+return '<div class="card" onclick="alert(\''+r[1]+'\')"><b>'+r[0]+'</b> <span style="float:right">›</span></div>'}).join('')+
+'<button class="y" onclick="logout()">Log Out</button>')}
+function messagesPage(){
+var chats=[['Stela Nambo','New Koina friend'],['Dan Sonik','② 👋'],['Koina AI','Ask me anything'],['Amina Yusuf','Hello 🇰🇪'],['John Smith','Hello 🇺🇸']];
+show('‹ Messages','<input placeholder="🔍 Search messages" oninput="filterCards(this.value)">'+chats.map(function(c){
+return '<div class="searchable" style="display:flex;align-items:center;padding:9px 0">'+
+'<span class="av" onclick="profile(\''+c[0]+'\')">'+avIn(c[0])+'</span>'+
+'<div style="flex:1" onclick="chatPage(\''+c[0]+'\')"><b>'+c[0]+'</b> '+badge(c[0])+'<br><small>'+c[1]+'</small></div></div>'}).join(''))}
+function chatPage(n){
+chatName=n;
+show('‹ '+n,'<div style="display:flex;align-items:center" onclick="profile(\''+n+'\')">'+
+'<span class="av">'+avIn(n)+'</span><div><b>'+n+'</b> '+badge(n)+'<br><small>🟢 Active now</small></div></div>'+
+'<p><button class="gr" onclick="alert(\'📞 Calling '+n+'...\')">📞 Call</button> <button class="gr" onclick="alert(\'🎥 Video calling '+n+'...\')">🎥 Video</button></p>'+
+'<div id="chat"><p>Hello 💛</p></div><input id="minput" placeholder="Message">'+
+'<button class="y" onclick="send()">Send</button>')}
+function send(){
+var msg=$('minput').value;if(!msg)return;
+$('chat').innerHTML+='<p style="text-align:right">'+msg+'</p>';$('minput').value='';
+setTimeout(function(){var r=chatName=='Koina AI'?koinaReply(msg):'Okay 💛';
+$('chat').innerHTML+='<p><b>'+chatName+':</b> '+r+'</p>'},700)}
+function koinaReply(t){
+t=t.toLowerCase();
+if(t.includes('hello')||t.includes('hi')||t.includes('niaje')||t.includes('mambo'))return 'Niaje 💛 Mimi ni Koina AI. Nikusaidie na nini leo?';
+if(t.includes('jina')||t.includes('name')||t.includes('wewe ni nani'))return 'Mimi ni Koina AI, rafiki yako ndani ya Koina 💛';
+if(t.includes('profile picture')||t.includes('picha'))return 'Kubadilisha profile picture: ingia profile yako, bonyeza Edit profile, halafu + kwa picha 📸';
+if(t.includes('cover'))return 'Cover inabadilishwa kwa Edit profile, bonyeza + juu kulia kwa cover 🖼️';
+if(t.includes('post'))return 'Kupost: rudi Home, andika kwa box ya juu, halafu bonyeza Post ✍️';
+if(t.includes('follow'))return 'Kumfollow mtu: ingia profile yake, bonyeza Follow 👥';
+if(t.includes('asante')||t.includes('thanks'))return 'Karibu sana 💛';
+if(t.includes('bye')||t.includes('kwaheri'))return 'Kwaheri 💛 Tutaongea tena!';
+if(t.includes('help')||t.includes('msaada'))return 'Naweza kukusaidia na profile picture, cover, kupost, na kufollow watu. Uliza tu 💛';
+return 'Nimekuelewa 💛 Uliza kuhusu picha, cover, post ama follow, nitakuelekeza.';
+}
+function postHTML(p){var i=posts.indexOf(p),h='<div class="post"><div style="display:flex">';
+h+='<span class="av" onclick="profile(\''+p.name+'\')">'+avIn(p.name)+'</span>';
+h+='<div style="flex:1"><b onclick="profile(\''+p.name+'\')">'+p.name+'</b> '+badge(p.name)+'<br><small>'+p.time+' • '+(p.privacy=='Friends'||p.privacy=='Followers'?'👥':p.privacy=='Only me'?'🔒':'🌐')+'</small></div>';
+h+='<span onclick="postMenu('+i+')" style="cursor:pointer">•••</span>&nbsp;<span onclick="hidePost('+i+')" style="cursor:pointer">✕</span></div><p>'+p.text+'</p>';
+if(p.img)h+=dataOn&&!p.showImg?'<div class="card" style="text-align:center;cursor:pointer" onclick="loadImg('+i+')">🖼️ Photo hidden to save data<br><b>Tap to load</b></div>':'<img class="pic2" src="'+p.img+'">';
+h+='<p>👍 '+p.likes.toLocaleString()+' <span style="float:right" onclick="openComments('+i+')">'+p.comments.length+' comments</span></p>';
+h+='<div class="actions"><button onclick="like('+i+')" style="'+(p.liked?'background:#ffcc00':'')+'">'+(p.liked?'👍 Liked':'👍 Like')+'</button>';
+h+='<button onclick="openComments('+i+')">💬 Comment</button>';
+h+='<button onclick="sharePost('+i+')">↗️ Share</button>';
+h+='<button onclick="savePost('+i+')">🔖 Save</button></div></div>';return h}
+function render(list){$('posts').innerHTML=(list||posts).map(postHTML).join('')||'<div class="box">Hakuna post imepatikana</div>'}
+function searchPosts(q){render(posts.filter(function(p){return (p.name+p.text).toLowerCase().indexOf(q.toLowerCase())>=0}))}
+function menuRow(icon,title,sub,fn){
+return '<div onclick="'+fn+'" style="display:flex;gap:14px;padding:14px 6px;cursor:pointer;align-items:center">'+
+'<span style="font-size:24px;width:32px;text-align:center">'+icon+'</span>'+
+'<div><b style="font-size:17px">'+title+'</b>'+(sub?'<br><small style="color:#666">'+sub+'</small>':'')+'</div></div>'}
+function closePostMenu(){var m=$('postMenuBox');if(m)m.remove()}
+function postMenu(i){var p=posts[i];closePostMenu();
+var d=document.createElement('div');d.id='postMenuBox';
+d.style.cssText='position:fixed;inset:0;background:#0008;z-index:9';
+d.onclick=function(e){if(e.target==d)closePostMenu()};
+var h='<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 14px;max-height:88%;overflow:auto">';
+h+='<div style="width:45px;height:5px;background:#ccc;border-radius:5px;margin:4px auto 10px"></div>';
+h+=menuRow(p.notifOff?'🔔':'🔕',(p.notifOff?'Turn on':'Turn off')+' notifications for this post','','postAction('+i+',\'notif\')');
+h+=menuRow('🔖','Save link','Add this to your saved links.','postAction('+i+',\'save\')');
+h+=menuRow('↗️','Share','','postAction('+i+',\'share\')');
+h+=menuRow('🌐','Edit privacy','Now: '+(p.privacy||'Public'),'postAction('+i+',\'privacy\')');
+h+=menuRow('📢','Create ad','','postAction('+i+',\'ad\')');
+h+=menuRow('🗄️','Move to archive','','postAction('+i+',\'archive\')');
+h+=menuRow('🗑️','Move to recycle bin','Items in your bin are deleted after 30 days.','postAction('+i+',\'bin\')');
+if(p.name==me||isOwner)h+=menuRow('✏️','Edit post','','postAction('+i+',\'edit\')');
+h+=menuRow('📋','Copy link','','postAction('+i+',\'copy\')');
+h+='</div>';d.innerHTML=h;document.body.appendChild(d)}
+function postAction(i,a){var p=posts[i];closePostMenu();
+if(a=='notif'){p.notifOff=!p.notifOff;alert(p.notifOff?'Notifications OFF 🔕':'Notifications ON 🔔')}
+if(a=='save')savePost(i);
+if(a=='share')sharePost(i);
+if(a=='privacy')privacyMenu(i);
+if(a=='ad'){item('Ad Centre');$('adTitle').value=p.name;$('adText').value=p.text}
+if(a=='archive'){saved.unshift('🗄️ <b>Archived:</b> '+p.text);
+localStorage.setItem('koinaSaved',JSON.stringify(saved));
+posts.splice(i,1);render();alert('Imehamia archive ✔️ Iko Menu > Saved')}
+if(a=='bin'){if(confirm('Move to recycle bin?')){posts.splice(i,1);render();alert('Iko recycle bin 🗑️')}}
+if(a=='edit'){var t=prompt('Edit post yako:',p.text);
+if(t!==null&&t.trim()){p.text=t;render();
+if(!$('prof').classList.contains('h'))profile(p.name);alert('Post imebadilishwa ✔️')}}
+if(a=='copy'){var link=location.href.split('#')[0]+'#post'+i;
+if(navigator.clipboard)navigator.clipboard.writeText(link);
+alert('Link imecopy-iwa 📋\n'+link)}}
+function hidePost(i){posts.splice(i,1);render()}
+function sharePost(i){posts.unshift({name:me,text:'↗️ Shared: '+posts[i].text,likes:0,time:'Just now',img:posts[i].img,comments:[]});render();alert('Shared ✔️')}
+function savePost(i){saved.unshift('<b>'+posts[i].name+'</b><p>'+posts[i].text+'</p>');
+localStorage.setItem('koinaSaved',JSON.stringify(saved));alert('Saved ✔️ Iko kwa Menu > Saved')}
+function openComments(i){
+curPost=i;$('sheet').classList.remove('h');
+$('commentList').innerHTML=posts[i].comments.map(function(c,ci){
+return '<div style="display:flex;margin:12px 0"><span class="av" onclick="profile(\''+c[0]+'\')">'+avIn(c[0])+'</span>'+
+'<div class="cBubble"><b onclick="profile(\''+c[0]+'\')">'+c[0]+'</b> '+badge(c[0])+'<br>'+c[1]+'</div></div>'+
+'<p style="margin-left:50px;color:#666"><b>'+c[2]+' <span onclick="likeComment('+ci+')">Like ('+c[3].toLocaleString()+')</span> '+
+'<span onclick="reply(\''+c[0]+'\')">Reply</span></b></p>'}).join('')||'<p>Hakuna comment bado</p>'}
+function likeComment(ci){posts[curPost].comments[ci][3]++;openComments(curPost)}
+function reply(n){$('cinput').value='@'+n+' ';$('cinput').focus()}
+function sendComment(){
+if(!$('cinput').value)return;
+posts[curPost].comments.push([me,$('cinput').value,'Just now',0]);
+$('cinput').value='';render();openComments(curPost)}
+function closeComments(){$('sheet').classList.add('h')}
+function addPost(){
+var f=$('postFile').files[0];
+if(!$('txt').value&&!f)return alert('Andika kitu au chagua picha');
+function save(img){posts.unshift({name:me,text:$('txt').value,likes:0,comments:[],time:'Just now',img:img||''});
+$('txt').value='';$('postFile').value='';render()}
+if(f&&f.type.indexOf('image')==0){var r=new FileReader();r.onload=function(){save(r.result)};r.readAsDataURL(f)}
+else save('')}
+function like(i){posts[i].liked=!posts[i].liked;
+posts[i].likes+=posts[i].liked?1:-1;render();
+if(!$('prof').classList.contains('h'))profile(posts[i].name)}
+function follow(b){b.textContent=b.textContent.indexOf('Following')>=0?'Follow':'Following ✔️'}
+function avIn(n){return getPic(n)?'<img src="'+getPic(n)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':n[0]}
+function getPic(n){if(n=='Justine KE'&&myPic)return myPic;return localStorage.getItem('pic_'+n)||''}
+function getCover(n){if(n=='Justine KE'&&myCover)return myCover;return localStorage.getItem('cover_'+n)||''}
+function saveMedia(type,data){localStorage.setItem(type+'_'+me,data)}
+function editPhoto(input,isPic){
+var f=input.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){
+saveMedia(isPic?'pic':'cover',r.result);
+if(me=='Justine KE'){if(isPic){myPic=r.result;localStorage.setItem('pic',myPic)}else{myCover=r.result;localStorage.setItem('cover',myCover)}}
+profile(me)};r.readAsDataURL(f)}
+function editProfilePage(){
+var h='<div style="position:relative;text-align:center">';
+h+='<div style="height:150px;background:linear-gradient(45deg,#ffcc00,#ff9900);background-size:cover'+(getCover(me)?';background-image:url('+getCover(me)+')':'')+'"></div>';
+h+='<span class="plus" style="top:120px;right:15px" onclick="document.getElementById(\'coverFile\').click()">＋</span>';
+h+='<div class="logo" style="width:130px;height:130px;margin-top:-65px;position:relative">'+
+(getPic(me)?'<img src="'+getPic(me)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':me[0])+'</div>';
+h+='<span class="plus" style="top:245px;left:calc(50% + 42px)" onclick="document.getElementById(\'picFile\').click()">＋</span></div>';
+h+='<input type="file" id="picFile" accept="image/*" class="h" onchange="editPhoto(this,1)">';
+h+='<input type="file" id="coverFile" accept="image/*" class="h" onchange="editPhoto(this,0)">';
+h+='<label><b>Name</b></label><input id="editName" value="'+me+'">';
+h+='<label><b>Bio</b></label><textarea id="editBio">'+myBio+'</textarea>';
+h+='<label><b>Work</b></label><input id="editWork" value="'+myWork+'">';
+h+='<label><b>Location</b></label><input id="editLoc" value="'+myLoc+'">';
+h+='<label><b>Phone</b></label><input id="editPhone" value="'+myPhone+'">';
+h+='<button class="y" onclick="saveProfile()">Save</button>';show('‹ Edit profile',h)}
+function saveProfile(){me=$('editName').value||me;myBio=$('editBio').value;
+myWork=$('editWork').value;myLoc=$('editLoc').value;myPhone=$('editPhone').value;
+localStorage.setItem('bio',myBio);localStorage.setItem('work',myWork);
+localStorage.setItem('loc',myLoc);localStorage.setItem('phone',myPhone);
+$('meName').textContent=me;profile(me)}
+function profile(n){
+if(n=='Koina AI')return chatPage('Koina AI');
+closeComments();page('prof');
+var v=!!verified[n],own=(n==me),h='';
+h+='<p><span style="font-size:30px" onclick="page(\'feed\')">‹</span> <b>'+n+'</b> '+badge(n)+'</p>';
+h+='<div class="box" style="position:relative;text-align:center;border-top:0;padding-top:0">';
+h+='<div style="height:190px;background:linear-gradient(45deg,#ffcc00,#ff9900);background-size:cover;margin:0 -11px'+
+(getCover(n)?';background-image:url('+getCover(n)+')':'')+'"></div>';
+if(own)h+='<span class="plus" style="top:160px;right:15px" onclick="document.getElementById(\'coverPlus\').click()">＋</span>';
+h+='<div class="logo" style="width:145px;height:145px;margin-top:-72px;position:relative;border:5px solid '+(v?'#e6a800':'#fff')+'">'+
+(getPic(n)?'<img src="'+getPic(n)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':n[0])+'</div>';
+if(own)h+='<span class="plus" style="top:225px;left:calc(50% + 45px)" onclick="document.getElementById(\'picPlus\').click()">＋</span>'+
+'<input type="file" id="picPlus" accept="image/*" class="h" onchange="editPhoto(this,1)">'+
+'<input type="file" id="coverPlus" accept="image/*" class="h" onchange="editPhoto(this,0)">';
+h+='<h1>'+n+' '+badge(n)+'</h1>';
+if(v){
+h+='<p><b style="text-decoration:underline" onclick="followersPage()">50M followers</b> • '+
+'<b style="text-decoration:underline" onclick="followingPage()">12 following</b> • '+
+'<b style="text-decoration:underline" onclick="document.getElementById(\'profilePosts\').scrollIntoView()">8.3K posts</b></p>';
+h+='<p>'+(n=='Justine KE'?myBio:'Official Page')+'<br><br>▣ '+(n=='Justine KE'?myWork:'DJ')+' • 📍 <b onclick="placePage(\''+(n=='Justine KE'?myLoc:'Maseno')+'\')" style="cursor:pointer;text-decoration:underline">'+(n=='Justine KE'?myLoc:'Maseno')+'</b> • 📲 <b>'+(n=='Justine KE'?myPhone:'0748 239 536')+'</b></p>';
+}else{
+h+='<p><b style="text-decoration:underline" onclick="followersPage()">'+(n==me?(social.pro?social.friends.length+' followers':social.friends.length+' friends'):'551 friends')+'</b> • '+
+'<b style="text-decoration:underline" onclick="document.getElementById(\'profilePosts\').scrollIntoView()">'+posts.filter(function(p){return p.name==n}).length+' posts</b></p>'}
+var fol=['Karesta Jones','Maseno Finest'].filter(function(x){return x!=n});
+h+='<p style="text-align:left">Followed by '+fol.map(nameLink).join(', ')+(fol.length?', and ':'')+'<b onclick="followersPage()">26 others</b></p>';
+if(own){
+h+='<div style="display:flex;gap:6px"><button class="y" style="flex:1" onclick="editProfilePage()">✏️ Edit profile</button>'+
+'<button class="gr" style="flex:1" onclick="page(\'feed\')">➕ Add to story</button></div>';
+}else if(v){
+h+='<div style="display:flex;gap:6px">'+
+(!v?'<button class="y" style="flex:1" onclick="addFriend(\''+n+'\',this)">'+(social.friends.indexOf(n)>=0?'✔️ Friends':social.sent.indexOf(n)>=0?'Request sent ✔️':'＋ Add Friend')+'</button>':'')+
+'<button class="y" style="flex:1" onclick="followPage(\''+n+'\',this)">'+(social.following.indexOf(n)>=0?'Following ✔️':'＋ Follow')+'</button>'+
+'<button class="gr" style="flex:1" onclick="chatPage(\''+n+'\')">💬 Message</button></div>';
+}else{
+h+='<button class="y" onclick="chatPage(\''+n+'\')">💬 Message</button>';
+h+='<div style="display:flex;border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin:12px -11px 0">'+
+'<button class="gr" style="flex:1;background:#fff;color:#e6a800;border-bottom:3px solid #e6a800;border-radius:0" onclick="profileTab(\''+n+'\',\'all\')">All</button>'+
+'<button class="gr" style="flex:1;background:#fff;border-radius:0" onclick="profileTab(\''+n+'\',\'photos\')">Photos</button>'+
+'<button class="gr" style="flex:1;background:#fff;border-radius:0" onclick="item(\'Reels\')">Reels</button></div>';
+h+='<div style="text-align:left"><h3>Work</h3><p>▣ Koina Creator</p>'+
+'<h3>Education</h3><p>🎓 <b onclick="placePage(\'Maseno\')" style="cursor:pointer">Maseno</b></p><h3>Posts</h3></div>'}
+h+='</div><div id="profilePosts">'+posts.filter(function(p){return p.name==n}).map(postHTML).join('')+'</div>';
+$('prof').innerHTML=h}
+setInterval(function(){
+var changed=false;
+posts.forEach(function(p){
+if(p.name=='Justine KE'){p.likes+=Math.floor(Math.random()*900)+100;changed=true}});
+if(changed&&!$('feed').classList.contains('h'))render();
+},5000);function privacyMenu(i){var p=posts[i];closePostMenu();
+var opts=verified[p.name]?
+[['🌐','Public','Anyone on or off Koina'],['👥','Followers','People who follow this Page'],['🔒','Only me','Only me']]:
+[['🌐','Public','Anyone on or off Koina'],['👥','Friends','Your friends on Koina'],['🔒','Only me','Only me']];
+var d=document.createElement('div');d.id='postMenuBox';
+d.style.cssText='position:fixed;inset:0;background:#0008;z-index:9';
+d.onclick=function(e){if(e.target==d)closePostMenu()};
+var h='<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:14px">';
+h+='<div style="width:45px;height:5px;background:#ccc;border-radius:5px;margin:0 auto 12px"></div>';
+h+='<h2 style="margin:4px 0">Who can see this post?</h2>';
+h+='<p style="color:#666">Your post will show in Feed, on your profile and in search results.</p>';
+opts.forEach(function(o){
+var sel=(p.privacy||'Public')==o[1];
+h+='<div onclick="setPrivacy('+i+',\''+o[1]+'\')" style="display:flex;align-items:center;gap:14px;padding:14px 6px;cursor:pointer">'+
+'<span style="font-size:26px;width:34px;text-align:center">'+o[0]+'</span>'+
+'<div style="flex:1"><b style="font-size:17px">'+o[1]+'</b><br><small style="color:#666">'+o[2]+'</small></div>'+
+'<span style="font-size:24px">'+(sel?'🔘':'⚪')+'</span></div>'});
+h+='<button class="y" onclick="closePostMenu()">Done</button></div>';
+d.innerHTML=h;document.body.appendChild(d)}
+function setPrivacy(i,v){posts[i].privacy=v;privacyMenu(i);
+setTimeout(function(){closePostMenu();render();
+if(!$('prof').classList.contains('h'))profile(posts[i].name);
+alert('Privacy is now '+v+' ✔️')},350)}var _alert=window.alert;
+window.alert=function(m){m=(''+m)
+.replace('Link imecopy-iwa','Link copied')
+.replace('Privacy sasa ni','Privacy is now')
+.replace('Imehamia archive ✔️ Iko Menu > Saved','Moved to archive ✔️ Find it in Menu > Saved')
+.replace('Iko recycle bin','Moved to recycle bin')
+.replace('Post imebadilishwa','Post updated')
+.replace('Saved ✔️ Iko kwa Menu > Saved','Saved ✔️ Find it in Menu > Saved')
+.replace('Story imewekwa','Story added')
+.replace('Item imepostwa','Item posted')
+.replace('Ad imeundwa','Ad created')
+.replace('Page imeundwa','Page created')
+.replace('Group imeundwa','Group created')
+.replace('Memory imeshare-iwa','Memory shared')
+.replace('Zote zimesomwa','All marked as read')
+.replace('SMS notifications ON','SMS notifications turned on')
+.replace('Andika jina la item','Enter the item name')
+.replace('Andika ad title','Enter the ad title')
+.replace('Andika page name','Enter the page name')
+.replace('Andika group name','Enter the group name')
+.replace('Andika kitu au chagua picha','Write something or choose a photo')
+.replace('Andika email au namba yako kwanza','Enter your email or mobile number first')
+.replace('Reset code imetumwa kwa','Reset code sent to')
+.replace('Data mode ON: picha zitapunguzwa','Data mode ON: images will use less data');
+_alert(m)};function profileTab(n,type){
+var list=posts.filter(function(p){return p.name==n&&(type=='all'||p.img)});
+$('profilePosts').innerHTML=list.map(postHTML).join('')||'<div class="box">No photos yet</div>';
+$('profilePosts').scrollIntoView()}function loadImg(i){posts[i].showImg=true;render();
+if(!$('prof').classList.contains('h'))profile(posts[i].name)}
+dataOn=localStorage.getItem('dataMode')=='1';function placePage(place){
+show('‹ '+place,'<div class="card">📍 <b>'+place+'</b><p>People and posts from '+place+'</p></div>'+
+people.map(function(p){return personRow(p[0],p[1])}).join('')+
+'<h3>Posts</h3>'+posts.map(postHTML).join(''))}var social=JSON.parse(localStorage.getItem('koinaSocial')||'{"friends":[],"sent":[],"received":["Amina Yusuf","Erick Otieno"],"pro":false,"page":null,"pageFollowers":0}');
+if(!social.following)social.following=[];
+var proUsers={'Karesta Jones':true,'Maseno Finest':true};function followPage(n,b){
+if(!verified[n]&&!proUsers[n])return alert('A Page can only follow Pages and profiles with Professional mode ON.');
+var i=social.following.indexOf(n);
+if(i>=0){social.following.splice(i,1);b.textContent='Follow'}
+else{social.following.push(n);b.textContent='Following ✔️'}
+saveSocial()}function saveSocial(){localStorage.setItem('koinaSocial',JSON.stringify(social))}
+function addFriend(n,b){
+if(social.friends.indexOf(n)>=0)return;
+if(social.sent.indexOf(n)>=0){social.sent=social.sent.filter(function(x){return x!=n});saveSocial();b.textContent='Add Friend';return}
+social.sent.push(n);saveSocial();b.textContent='Request sent ✔️';
+setTimeout(function(){
+social.sent=social.sent.filter(function(x){return x!=n});
+if(social.friends.indexOf(n)<0)social.friends.push(n);
+saveSocial();alert(n+' accepted your friend request ✔️\nYou now have '+social.friends.length+' friends')},8000)}
+function acceptFriend(n,b){
+social.received=social.received.filter(function(x){return x!=n});
+if(social.friends.indexOf(n)<0)social.friends.push(n);
+saveSocial();b.parentNode.innerHTML='✔️ You are now friends with <b>'+n+'</b>'}
+function togglePro(){
+if(verified[me])return alert('Pages do not have Professional mode. It is only for profiles.');
+social.pro=!social.pro;saveSocial();renderMenu();
+alert(social.pro?'Professional mode ON ✔️\nYour '+social.friends.length+' friends are now followers. People can follow you.':'Professional mode OFF\nYou are back to a normal profile.')}
+function createMyPage(){
+if(social.page)return profile(social.page);
+var n=prompt('Page name:');if(!n)return;
+social.page=n;social.pageFollowers=0;saveSocial();renderMenu();
+alert('Page created ✔️\n'+n+' starts with 0 followers');profile(n)}</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBcYOMlHLhVQmzQOg8cL1M4sMM6lsQuJFE",
+  authDomain: "koina-77742.firebaseapp.com",
+  projectId: "koina-77742",
+  storageBucket: "koina-77742.firebasestorage.app",
+  messagingSenderId: "1053032891894",
+  appId: "1:1053032891894:web:96759f1161f8236045b3d7"
+};
+
+const app = initializeApp(firebaseConfig);
+window.auth = getAuth(app);
+window.db = getFirestore(app);
+window.fbSignup=async(name,id,pass)=>{const{createUserWithEmailAndPassword,sendEmailVerification}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");const{doc,setDoc,serverTimestamp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");let r=await createUserWithEmailAndPassword(window.auth,id,pass);await setDoc(doc(window.db,"users",r.user.uid),{name:name,koinaId:id,email:id,role:"visitor",createdAt:serverTimestamp()});await sendEmailVerification(r.user);return r.user;};
+window.fbLogin=async(id,pass)=>{const{signInWithEmailAndPassword}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");let r=await signInWithEmailAndPassword(window.auth,id,pass);if(!r.user.emailVerified)throw new Error("Verify email yako kwanza, angalia inbox");return r.user;};
+</script></body></html>
